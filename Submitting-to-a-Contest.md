@@ -4,7 +4,7 @@ Make sure that you:
 1. have a `config.py` file that contains your custom values representing your entry to contest
 1. [optional] have a reward function to be used alongside your updated config file
 
-## Submitting to a Contest
+## Submission Process
 The following are steps to guide you in creating a pull request with your updated configuration for a contest
 
 1. Fork this repository into your own account (1 fork per team)
