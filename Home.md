@@ -8,4 +8,4 @@ Here you'll find guides on how to use the Self Drive environment. There isn't mu
 # Guides
 [Submitting to a Contest](https://github.com/Taaseen-Ali/OpenAI-Gym-Car-Race/wiki/Submitting-to-a-Contest)
 
-[A* Car Go Far](https://github.com/Taaseen-Ali/OpenAI-Gym-Car-Race/wiki/Submitting-to-a-Contest)
+[A* Car Go Far](https://github.com/Taaseen-Ali/OpenAI-Gym-Car-Race/wiki/A*-Car-Go-Far)
