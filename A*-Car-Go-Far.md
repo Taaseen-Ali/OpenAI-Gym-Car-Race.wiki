@@ -13,6 +13,8 @@ In order to accommodate A*, the simulation was extended to include a `get_state`
 Straight line distance to the finish line of the track from the car was used as the heuristic function at each timestep. Nodes were initially expanded by applying each of the 9 possible actions to the car (all combinations of `car.ACCEL`, `car.REST`,  `car.DECEL` for forward/backward movement and `car.ACCE_LEFT`, `car.REST`, `car.ACCEL_RIGHT` for left/right movement), however it was quickly realized that this action space would be too large for a search that would run in a reasonable amount of time. This is because each of the actions described only moves the car by a pixel amount. Moving the car only a couple of blocks forward on the screen would require the algorithm to search through thousands of nodes. 
 
 In order to alleviate this problem, the car movements were abstracted away to three larger units: `forward`, `left` and `right`, each of which would move the car in appropriate increments in the desired direction. The resulting search tree was significantly quicker to search through and yielded a final route that was close to completely optimal. 
+
+All of the code can be accessed [here](https://github.com/Taaseen-Ali/OpenAI-Gym-Car-Race/tree/feature/A-star)
 	
 # Results
 
