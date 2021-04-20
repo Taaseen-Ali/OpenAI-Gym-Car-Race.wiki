@@ -30,7 +30,7 @@ Other heuristic functions aside from straight line distance were also tried. The
 
 
 # Extensions
-The following are some potential areas of exploration which may be of interest to the reader and could be implemented using the current A* implementation and simulation. 
+The following are some potential areas of exploration which may be of interest to the reader and could be implemented using the simulation and current A* implementation.
  
 - Adjustable heuristic dependent on the track environment. Add the ability to read sensor data from the car, extended from the current environment. 
 - Greedy Search: This is an algorithm that uses only the heuristic to determine the best path to the goal. 
