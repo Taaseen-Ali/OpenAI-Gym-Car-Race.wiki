@@ -10,7 +10,7 @@ The algorithm loops through a priority queue filled with different environment s
 
 In order to accommodate A*, the simulation was extended to include a `get_state` and `set_state` function in order to allow for the algorithm to jump to arbitrary points in time in the simulation. All of the state space information needed for the algorithm was pulled from the existing interfaces such as the speed, position and angle of the car, as well as the goal state. 
 	
-Straight line distance to the finish line of the track from the car was used as the heuristic function at each timestep. Nodes were initially expanded by applying each of the 9 possible actions to the car (all combinations of `car.ACCEL, car.REST,  car.DECEL` for forward/backward movement and `car.ACCE_LEFT, car.REST, car.ACCEL_RIGHT` for left/right movement), however it was quickly realized that this action space would be too large for a search that would run in a reasonable amount of time. This is because each of the actions described only moves the car by a pixel amount. Moving the car only a couple of blocks forward on the screen would require the algorithm to search through thousands of nodes. 
+Straight line distance to the finish line of the track from the car was used as the heuristic function at each timestep. Nodes were initially expanded by applying each of the 9 possible actions to the car (all combinations of `car.ACCEL`, `car.REST`,  `car.DECEL` for forward/backward movement and `car.ACCE_LEFT`, `car.REST`, `car.ACCEL_RIGHT` for left/right movement), however it was quickly realized that this action space would be too large for a search that would run in a reasonable amount of time. This is because each of the actions described only moves the car by a pixel amount. Moving the car only a couple of blocks forward on the screen would require the algorithm to search through thousands of nodes. 
 
 In order to alleviate this problem, the car movements were abstracted away to three larger units: `forward`, `left` and `right`, each of which would move the car in appropriate increments in the desired direction. The resulting search tree was significantly quicker to search through and yielded a final route that was close to completely optimal. 
 	
@@ -30,8 +30,10 @@ Other heuristic functions aside from straight line distance were also tried. The
 
 
 # Extensions
-- Expanded A* to generate and run different tracks, storing the optimal path 
-- Adjustable heuristic dependent on the track environment. Added the ability to read sensor data from the car, extended from the OpenAI-Gym-Car-Race implementation. 
-- Greedy Search: This is an algorithm that uses only the heuristic to determine the best path to the goal. We can alter the heuristic so the heuristic is weighted heavily against the path cost of each node (which is currently set to +1 for every node distance away from the starting node). 
-## Other Possible Extensions
-- Behavioral Cloning: It is the function of recording a human subject performing a certain task to train an AI to mimic the behavioral qualities of human sub cognitive skills. We want to record optimal paths for several random tracks and train a computer program on the labeled dataset we produced from this A* algorithm. It could be thought of as a form of supervised learning. We want the program to alter the values within gym_car_race/config.py during its learning process, figuring out the best configuration for the car model based on the optimal paths we generate from only the car data and its environment. 
+The following are some potential areas of exploration which may be of interest to the reader and could be implemented using the current A* implementation and simulation. 
+ 
+- Adjustable heuristic dependent on the track environment. Add the ability to read sensor data from the car, extended from the current environment. 
+- Greedy Search: This is an algorithm that uses only the heuristic to determine the best path to the goal. 
+- Weighted A*: We can alter the heuristic so that it is weighted by a constant factor greater than 1 (the so-called detour index). This would, in theory, speed up the search but would return a slightly sub-optimal path.
+
+- Behavioral Cloning: Train an AI model to mimic the behavioral qualities of human sub cognitive skills by recording a subject performing a certain task. Instead of a real human as the subject, we can record optimal paths for several random tracks using A* and train a computer program on the dataset. It could be thought of as a form of supervised learning. We want the program to alter the values within gym_car_race/config.py during its learning process, figuring out the best configuration for the car model based on the optimal paths we generate from only the car data and its environment. 
