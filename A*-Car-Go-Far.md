@@ -32,7 +32,7 @@ Other heuristic functions aside from straight line distance were also tried. The
 # Extensions
 The following are some potential areas of exploration which may be of interest to the reader and could be implemented using the simulation and current A* implementation.
  
-- Adjustable heuristic dependent on the track environment. Add the ability to read sensor data from the car, extended from the current environment. 
+- Adjustable heuristic dependent on the track environment: Add the ability to read sensor data from the car, extended from the current environment. 
 - Greedy Search: This is an algorithm that uses only the heuristic to determine the best path to the goal. 
 - Weighted A*: We can alter the heuristic so that it is weighted by a constant factor greater than 1 (the so-called detour index). This would, in theory, speed up the search but would return a slightly sub-optimal path.
 
