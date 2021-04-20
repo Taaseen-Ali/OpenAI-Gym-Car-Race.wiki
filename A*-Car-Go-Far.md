@@ -8,7 +8,7 @@ The algorithm loops through a priority queue filled with different environment s
 
 # What we did
 
-In order to accommodate A*, the simulation was extended to include a `get_state` and `set_state` function in order to allow for the algorithm to jump to arbitrary points in time. All of the state space information needed for the algorithm was pulled from the existing interfaces such as the speed, position and angle of the car, as well as the goal state. 
+In order to accommodate A*, the simulation was extended to include a `get_state` and `set_state` function in order to allow for the algorithm to jump to arbitrary points in time in the simulation. All of the state space information needed for the algorithm was pulled from the existing interfaces such as the speed, position and angle of the car, as well as the goal state. 
 	
 Straight line distance to the finish line of the track from the car was used as the heuristic function at each timestep. Nodes were initially expanded by applying each of the 9 possible actions to the car (all combinations of `car.ACCEL, car.REST,  car.DECEL` for forward/backward movement and `car.ACCE_LEFT, car.REST, car.ACCEL_RIGHT` for left/right movement), however it was quickly realized that this action space would be too large for a search that would run in a reasonable amount of time. This is because each of the actions described only moves the car by a pixel amount. Moving the car only a couple of blocks forward on the screen would require the algorithm to search through thousands of nodes. 
 
