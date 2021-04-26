@@ -26,11 +26,6 @@ This is the final path which was found.
 
 ![d](https://i.giphy.com/media/bQJGwFWrSTNlNLt8rW/giphy.webp)
 
-Other heuristic functions aside from straight line distance were also tried. The following is the result of a search which took into account the sensor data recorded by the car:
-
-![](https://cdn.kapwing.com/final_607ced3f8c90b100584edb47_937357.gif)
-
-
 # Extensions
 The following are some potential areas of exploration which may be of interest to the reader and could be implemented using the simulation and current A* implementation.
  
